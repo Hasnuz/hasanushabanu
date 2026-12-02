@@ -60,7 +60,7 @@ body.envelope-locked{overflow:hidden}
 @media print{.envelope-intro{display:none!important}body.envelope-locked{overflow:visible}}
 .petal-rain{position:fixed;inset:0;z-index:8;overflow:hidden;pointer-events:none}
 .petal{position:absolute;top:-24px;left:var(--left);width:11px;height:17px;border-radius:100% 0 100% 0;background:var(--petal-color);opacity:0;filter:drop-shadow(0 2px 2px rgba(87,67,48,.12))}
-body.petal-shower .petal{animation:petal-fall var(--duration) linear var(--delay) both}
+body.petal-shower .petal{animation:petal-fall var(--duration) linear var(--delay) infinite}
 .petal:nth-child(1){--left:4%;--duration:6.4s;--delay:0s;--drift:55px;--turn:420deg;--petal-color:#d8b5a8}
 .petal:nth-child(2){--left:15%;--duration:7.1s;--delay:.7s;--drift:-48px;--turn:-360deg;--petal-color:#e5c7bd}
 .petal:nth-child(3){--left:27%;--duration:6.7s;--delay:1.6s;--drift:62px;--turn:510deg;--petal-color:#c8d0bb}
