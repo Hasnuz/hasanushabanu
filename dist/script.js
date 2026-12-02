@@ -6,6 +6,10 @@ if (envelopeIntro && typeof envelopeIntro.showModal === 'function') {
     clearTimeout(revealTimer);
     envelopeIntro.close();
     document.body.classList.remove('envelope-locked');
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.body.classList.add('petal-shower');
+      setTimeout(() => document.body.classList.remove('petal-shower'), 9500);
+    }
     const heading = document.querySelector('h1');
     heading.setAttribute('tabindex', '-1');
     heading.focus({preventScroll: true});
