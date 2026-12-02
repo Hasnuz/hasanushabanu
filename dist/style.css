@@ -40,6 +40,7 @@
 }
 /* Envelope welcome */
 body.envelope-locked{overflow:hidden}
+h1[tabindex="-1"]:focus{outline:none}
 .envelope-intro{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;margin:0;padding:16px;background:#f8f6f3;color:var(--ink);overflow:hidden}
 .envelope-intro:not([open]){display:none}
 .envelope-intro[open]{display:grid;place-items:center}
