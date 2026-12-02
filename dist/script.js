@@ -20,7 +20,7 @@ if (envelopeIntro && typeof envelopeIntro.showModal === 'function') {
     opening = true;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return revealInvitation();
     envelopeIntro.classList.add('opening');
-    revealTimer = setTimeout(revealInvitation, 2300);
+    revealTimer = setTimeout(revealInvitation, 2800);
   });
   envelopeIntro.addEventListener('cancel', event => {event.preventDefault(); revealInvitation();});
 }

@@ -78,3 +78,34 @@ body.petal-shower .petal{animation:petal-fall var(--duration) linear var(--delay
 .family-card h3{font:400 44px/1 'Great Vibes',cursive}
 .signature{font:400 44px/1.2 'Great Vibes',cursive}
 @media(max-width:700px){.hero h1 span{font-size:clamp(38px,12vw,70px)}.family-card h3{font-size:clamp(34px,10vw,40px)}.signature{font-size:38px}}
+/* A hinged, folded wedding card */
+.envelope-intro{background:radial-gradient(ellipse at 50% 40%,#fffdf8,#e9e3d8);perspective:1600px;overflow:hidden}
+.wedding-card{position:relative;width:min(380px,76vw,58vh);width:min(380px,76vw,58svh);aspect-ratio: .72;perspective:1600px;transform-style:preserve-3d;transition:transform 1.4s cubic-bezier(.25,.7,.2,1);filter:drop-shadow(0 20px 30px #58462b25)}
+.card-inside,.card-cover-front,.card-cover-back{position:absolute;inset:0;border:1px solid #cbb994;border-radius:3px 8px 8px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:#fcf8ee}
+.card-inside:before,.card-cover-front:before,.card-cover-back:before{content:'';position:absolute;inset:13px;border:1px solid #d6c5a4;pointer-events:none}
+.card-inside{background:linear-gradient(90deg,#d7cbb5 0,#eee6d6 4%,#fffaf0 16%,#fcf8ee 100%)}
+.monogram-reveal{position:absolute;inset:0;display:block;width:100%;height:100%;max-height:none;padding:0;margin:0;border:0;border-radius:3px 8px 8px 3px;background:transparent;transform-origin:left center;transform-style:preserve-3d;transition:transform 1.4s cubic-bezier(.25,.7,.2,1);z-index:2}
+.card-cover-front,.card-cover-back{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.card-cover-front{gap:clamp(12px,3vh,24px);background:linear-gradient(115deg,#fffdf8,#f2ebdc);transform:translateZ(1px)}
+.card-cover-back{transform:rotateY(180deg);background:linear-gradient(90deg,#f7f0e1,#e4d9c4);color:var(--gold);font:italic 24px var(--serif)}
+.card-cover-back em{display:block;margin-top:20px;font-size:44px}
+.card-cover-label{font:500 11px/1.5 var(--sans);letter-spacing:2px;color:var(--gold)}
+.opening-monogram{width:78%;flex:0 1 auto;min-height:0;margin:0;mix-blend-mode:multiply}
+.opening-monogram img{max-height:27vh;max-height:27svh;object-fit:contain}
+.opening-names{font-size:12px;letter-spacing:2px;line-height:1.8}
+.opening-hint{font-size:11px;letter-spacing:1.5px;color:#716149;opacity:1;white-space:normal;width:auto}
+.card-ornament{font:42px var(--serif);color:var(--gold);margin-bottom:14px}
+.card-inside .eyebrow{font-size:11px;margin-bottom:18px}
+.card-inside-names{font:500 clamp(21px,5vw,33px)/1.1 var(--serif);margin:0;color:var(--ink)}
+.card-inside-names em{font-size:24px;color:var(--gold)}
+.card-inside .short-rule{flex-shrink:0;margin:20px auto}
+.card-inside-message{font:14px/1.6 var(--serif);margin:0 0 18px;color:var(--muted)}
+.card-date{font:12px/1.5 var(--sans);letter-spacing:1px;color:var(--gold);margin:0}
+.envelope-intro.opening{animation:card-scene-fade .65s 2.1s forwards}
+.opening .opening-monogram{animation:none}
+.opening .monogram-reveal{transform:rotateY(-155deg);cursor:default}
+.opening .wedding-card{transform:translateX(23%) rotateZ(-2deg) scale(.88)}
+@keyframes card-scene-fade{to{opacity:0;visibility:hidden}}
+@media(max-width:700px){.card-cover-front,.card-cover-back,.card-inside{padding:22px}.opening-names{font-size:10px;letter-spacing:1px}.card-cover-label{font-size:9px;letter-spacing:1.5px}.opening-hint{font-size:10px}.opening .wedding-card{transform:translateX(27%) scale(.72)}.card-inside-message{font-size:13px}.card-date{font-size:10px}}
+@media(max-height:550px){.card-cover-front{gap:10px}.card-cover-label{font-size:8px}.opening-names{font-size:9px}.opening-hint{font-size:9px}.card-inside{padding:20px}.card-ornament{display:none}.card-inside .eyebrow{margin-bottom:10px}.card-inside-names{font-size:20px}.card-inside-message{font-size:11px;margin-bottom:10px}.card-inside .short-rule{margin:10px auto}.card-date{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.wedding-card,.monogram-reveal{transition:none}.envelope-intro.opening{animation:none}}
